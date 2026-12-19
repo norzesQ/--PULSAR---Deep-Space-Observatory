@@ -8,11 +8,16 @@ export function usePulsarPhase(periodMs, paused, reducedMotion) {
     if (paused || reducedMotion) return undefined
     let frameId
     let previousTime
+    let lastPaint = 0
     let elapsed = phase * displayPeriod
     const tick = (time) => {
       if (previousTime !== undefined) elapsed += time - previousTime
       previousTime = time
-      setPhase((elapsed % displayPeriod) / displayPeriod)
+      // The visual has no benefit from repainting at the display's full frame rate.
+      if (time - lastPaint >= 50) {
+        lastPaint = time
+        setPhase((elapsed % displayPeriod) / displayPeriod)
+      }
       frameId = requestAnimationFrame(tick)
     }
     frameId = requestAnimationFrame(tick)

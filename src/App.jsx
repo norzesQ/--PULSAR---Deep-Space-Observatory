@@ -5,17 +5,23 @@ import PulsarAnatomy from './components/PulsarAnatomy.jsx'
 import PulsarSimulator from './components/PulsarSimulator.jsx'
 import PulsarGallery from './components/PulsarGallery.jsx'
 import PulsarTimeline from './components/PulsarTimeline.jsx'
+import AiChat from './components/AiChat.jsx'
+import Footer from './components/Footer.jsx'
 
 export default function App() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#05050D] text-white">
+    <div className="relative min-h-screen overflow-hidden bg-[#05050D] text-white">
       <SpaceBackground />
       <Navigation />
-      <Hero />
-      <PulsarAnatomy />
-      <PulsarSimulator />
-      <PulsarGallery />
-      <PulsarTimeline />
-    </main>
+      <main>
+        <Hero />
+        <PulsarAnatomy />
+        <PulsarSimulator />
+        <PulsarGallery />
+        <PulsarTimeline />
+        <AiChat />
+      </main>
+      <Footer />
+    </div>
   )
 }

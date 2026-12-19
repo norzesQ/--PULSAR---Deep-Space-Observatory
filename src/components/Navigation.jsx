@@ -5,6 +5,8 @@ const links = [
   { label: 'Симулятор', href: '#simulator' },
   { label: 'Галерея', href: '#gallery' },
   { label: 'История', href: '#timeline' },
+  { label: 'ИИ-чат', href: '#ai-chat' },
+  { label: 'Анатомия', href: '#explore' },
 ]
 
 export default function Navigation() {
@@ -17,7 +19,7 @@ export default function Navigation() {
           <span className="text-[0.7rem] font-semibold tracking-[0.24em] sm:text-xs">PULSAR</span>
           <span className="hidden border-l border-white/15 pl-3 text-[0.62rem] tracking-[0.12em] text-white/45 sm:inline">DEEP SPACE OBSERVATORY</span>
         </a>
-        <div className="flex w-full items-center justify-between gap-3 overflow-x-auto sm:w-auto sm:justify-start sm:gap-8">
+        <div className="flex w-full items-center justify-between gap-3 overflow-x-auto sm:w-auto sm:justify-start sm:gap-5 lg:gap-7">
           {links.map((link) => <a key={link.href} href={link.href} className="shrink-0 py-1 text-[0.68rem] text-white/60 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38E8FF] sm:text-xs">{link.label}</a>)}
         </div>
       </nav>

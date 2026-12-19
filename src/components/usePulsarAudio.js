@@ -9,7 +9,7 @@ export function usePulsarAudio(phase) {
     const context = contextRef.current
     contextRef.current = null
     setListening(false)
-    if (context && context.state !== 'closed') context.close()
+    if (context && context.state !== 'closed') context.close().catch(() => {})
   }, [])
 
   const toggle = useCallback(async () => {
@@ -26,7 +26,7 @@ export function usePulsarAudio(phase) {
       if (contextRef.current === context) setListening(true)
     } catch {
       contextRef.current = null
-      if (context.state !== 'closed') context.close()
+      if (context.state !== 'closed') context.close().catch(() => {})
     }
   }, [stop])
 
@@ -58,7 +58,7 @@ export function usePulsarAudio(phase) {
   useEffect(() => () => {
     const context = contextRef.current
     contextRef.current = null
-    if (context && context.state !== 'closed') context.close()
+    if (context && context.state !== 'closed') context.close().catch(() => {})
   }, [])
 
   return { listening, toggle, stop }

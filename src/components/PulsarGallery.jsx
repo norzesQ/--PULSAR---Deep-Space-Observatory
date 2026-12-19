@@ -93,11 +93,11 @@ export default function PulsarGallery() {
   const metricBoxStyle = { padding: '0.9rem 1rem', borderRadius: '0.85rem', background: 'rgba(10, 13, 28, 0.6)', border: '1px solid rgba(255, 255, 255, 0.08)' }
   const metricLabelStyle = { fontSize: '0.7rem', color: '#8C95B8', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }
 
-  return e('section', { id: 'gallery', className: 'section-shell', style: { paddingTop: '5rem', paddingBottom: '5rem' } },
-    e('div', { className: 'container' },
-      e('div', { style: { marginBottom: '2rem' } },
+  return e('section', { id: 'gallery', 'aria-labelledby': 'gallery-title', className: 'relative z-10 border-t border-white/10 px-6 py-20 sm:px-10 sm:py-28 lg:px-20' },
+    e('div', { className: 'mx-auto max-w-7xl' },
+      e('div', { className: 'mb-10 max-w-3xl sm:mb-14' },
         e('p', { className: 'eyebrow', style: { color: '#38E8FF', letterSpacing: '0.14em', fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '0.5rem' } }, '— КАТАЛОГ НАБЛЮДЕНИЙ'),
-        e('h2', { style: { fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: '#F1F4FF', margin: 0 } }, 'Галерея ', e('span', { style: { color: '#8C95B8' } }, 'космических маяков')),
+        e('h2', { id: 'gallery-title', className: 'text-4xl font-medium tracking-[-.05em] text-white sm:text-6xl' }, 'Галерея ', e('span', { className: 'text-white/50' }, 'космических маяков')),
         e('p', { style: { color: '#9BA3C2', marginTop: '0.5rem', maxWidth: '42rem' } }, 'Выберите пульсар, чтобы увидеть его характеристики и условную модель свечения.')
       ),
       e('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1.5rem' } },
@@ -108,7 +108,8 @@ export default function PulsarGallery() {
             type: 'button',
             onClick: () => setSelectedId(item.id),
             'aria-pressed': isSelected,
-            style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', padding: '1.1rem 1.35rem', borderRadius: '1rem', background: isSelected ? 'rgba(28, 34, 68, 0.8)' : 'rgba(16, 20, 42, 0.55)', border: isSelected ? `1px solid ${item.color}` : '1px solid rgba(255, 255, 255, 0.1)', boxShadow: isSelected ? `0 0 24px ${item.color}25` : 'none', color: '#F1F4FF', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s ease' }
+            className: 'group rounded-2xl text-left outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200',
+            style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', padding: '1.1rem 1.35rem', borderRadius: '1rem', background: isSelected ? 'rgba(28, 34, 68, 0.8)' : 'rgba(16, 20, 42, 0.55)', border: isSelected ? `1px solid ${item.color}` : '1px solid rgba(255, 255, 255, 0.1)', boxShadow: isSelected ? `0 0 24px ${item.color}25` : 'none', color: '#F1F4FF', cursor: 'pointer', textAlign: 'left', transition: 'background-color .2s ease, border-color .2s ease, box-shadow .2s ease' }
           },
             e('div', null,
               e('div', { style: { fontWeight: 600, fontSize: '1rem', marginBottom: '0.2rem' } }, item.name),
@@ -120,7 +121,7 @@ export default function PulsarGallery() {
       ),
       e('div', { style: { position: 'relative', overflow: 'hidden', borderRadius: '1.5rem', background: 'rgba(18, 22, 46, 0.65)', border: '1px solid rgba(255, 255, 255, 0.12)', padding: '2.25rem', backdropFilter: 'blur(16px)' } },
         e('div', { 'aria-hidden': 'true', style: { position: 'absolute', top: '-20%', left: '-10%', width: '420px', height: '420px', borderRadius: '50%', background: `radial-gradient(circle, ${active.color}28 0%, transparent 70%)`, pointerEvents: 'none', zIndex: 0 } }),
-        e('div', { style: { position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2.5rem', alignItems: 'center' } },
+        e('div', { style: { position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2.5rem', alignItems: 'center' } },
           e('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' } },
             e(Star, { color: active.color, speed: active.speed, reduced }),
             e('span', { style: { fontSize: '0.75rem', color: '#8C95B8', textAlign: 'center' } }, 'Схема пульсара · Луч вращается вместе с нейтронной звездой')
