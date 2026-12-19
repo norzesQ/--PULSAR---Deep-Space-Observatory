@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 const links = [
   { label: 'Обсерватория', href: '#top' },
   { label: 'Пульсары', href: '#explore' },
+  { label: 'Симулятор', href: '#simulator' },
 ]
 
 export default function Navigation() {

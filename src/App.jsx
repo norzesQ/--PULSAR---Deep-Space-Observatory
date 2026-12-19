@@ -2,6 +2,7 @@
 import Navigation from './components/Navigation.jsx'
 import SpaceBackground from './components/SpaceBackground.jsx'
 import PulsarAnatomy from './components/PulsarAnatomy.jsx'
+import PulsarSimulator from './components/PulsarSimulator.jsx'
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Navigation />
       <Hero />
       <PulsarAnatomy />
+      <PulsarSimulator />
     </main>
   )
 }

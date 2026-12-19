@@ -16,6 +16,10 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 ::selection { color: #05050d; background: #38e8ff; }
 
+.pulsar-range { height: 0.45rem; appearance: none; border-radius: 9999px; background: linear-gradient(90deg, rgba(56,232,255,.7), rgba(137,87,255,.7)); }
+.pulsar-range::-webkit-slider-thumb { width: 1.15rem; height: 1.15rem; appearance: none; border: 2px solid #d8fcff; border-radius: 50%; background: #38e8ff; box-shadow: 0 0 16px rgba(56,232,255,.65); }
+.pulsar-range::-moz-range-thumb { width: 0.9rem; height: 0.9rem; border: 2px solid #d8fcff; border-radius: 50%; background: #38e8ff; box-shadow: 0 0 16px rgba(56,232,255,.65); }
+
 .pulsar-halo {
   background: radial-gradient(circle, rgba(56, 232, 255, 0.2) 0%, rgba(137, 87, 255, 0.16) 27%, rgba(137, 87, 255, 0.04) 53%, transparent 72%);
   filter: blur(8px);
