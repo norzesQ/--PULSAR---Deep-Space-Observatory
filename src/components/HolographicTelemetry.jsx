@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 
 const e = React.createElement
 
@@ -37,12 +37,24 @@ function Gauge({ label, value, unit, color, progress, signal, reducedMotion }) {
 }
 
 export default function HolographicTelemetry({ period, phase, reducedMotion }) {
+  const telemetryRef = useRef(null)
+
+  useEffect(() => {
+    const telemetry = telemetryRef.current
+    if (!telemetry || !('IntersectionObserver' in window)) return undefined
+    const observer = new IntersectionObserver(([entry]) => {
+      telemetry.classList.toggle('is-offscreen', !entry.isIntersecting)
+    })
+    observer.observe(telemetry)
+    return () => observer.disconnect()
+  }, [])
+
   const frequency = 1000 / period
   const signal = Math.max(0, Math.sin(phase * Math.PI * 2))
   const periodProgress = (period - 10) / (2000 - 10)
   const frequencyProgress = (frequency - 0.5) / (100 - 0.5)
 
-  return e('section', { className: 'holographic-telemetry', 'aria-label': 'Holographic telemetry' },
+  return e('section', { ref: telemetryRef, className: 'holographic-telemetry', 'aria-label': 'Holographic telemetry' },
     e(Gauge, { label: 'PERIOD', value: period, unit: 'ms', color: '#62efff', progress: periodProgress, signal, reducedMotion }),
     e(Gauge, { label: 'FREQUENCY', value: frequency.toFixed(2), unit: 'Hz', color: '#b59aff', progress: frequencyProgress, signal, reducedMotion })
   )

@@ -46,7 +46,7 @@ export default function PulsarSimulator() {
           <div className="flex flex-col gap-5">
             <div className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-2xl border border-cyan-100/[.08] bg-[radial-gradient(ellipse_at_center,rgba(31,35,77,.55),rgba(6,8,19,.7)_70%)] px-4 py-2 sm:min-h-[25rem]">
               <div className="absolute left-5 top-5 flex items-center gap-2 font-mono text-[.58rem] tracking-[.16em] text-white/40"><span className="size-1.5 rounded-full bg-cyan-200 shadow-[0_0_10px_#38e8ff]" />ПОЛЕ НАБЛЮДЕНИЯ</div>
-              <PulsarVisualization phase={phase} reducedMotion={reduceMotion} />
+              <PulsarVisualization periodMs={displayPeriod} paused={paused} reducedMotion={reduceMotion} />
             </div>
             <HolographicTelemetry period={period} phase={phase} reducedMotion={reduceMotion} />
             <PulseChart phase={phase} reducedMotion={reduceMotion} />

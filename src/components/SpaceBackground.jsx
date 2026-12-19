@@ -23,6 +23,8 @@ function StarfieldCanvas() {
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const coarseQuery = window.matchMedia('(pointer: coarse)')
+    const lowPerformance = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4
+    if (lowPerformance) document.documentElement.dataset.performance = 'low'
     let width = 0
     let height = 0
     let stars = []
@@ -33,13 +35,14 @@ function StarfieldCanvas() {
 
     const resize = () => {
       const bounds = canvas.getBoundingClientRect()
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
       width = bounds.width
       height = bounds.height
+      const mobile = width < 640 || coarseQuery.matches
+      const ratio = Math.min(window.devicePixelRatio || 1, lowPerformance ? 0.8 : mobile ? 1 : 1.5)
       canvas.width = Math.round(width * ratio)
       canvas.height = Math.round(height * ratio)
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      const mobileScale = width < 640 || coarseQuery.matches ? 0.62 : 1
+      const mobileScale = lowPerformance ? 0.42 : mobile ? 0.62 : 1
       stars = makeStars(width, height, mobileScale)
       draw(0)
     }
@@ -64,17 +67,15 @@ function StarfieldCanvas() {
 
     const animate = (time) => {
       frame = 0
-      if (!visible || motionQuery.matches) return
-      if (time - lastFrame >= 1000 / 24) {
-        elapsed += time - lastFrame
-        lastFrame = time
-        draw(elapsed)
-      }
+      if (!visible || motionQuery.matches || lowPerformance) return
+      if (lastFrame) elapsed += time - lastFrame
+      lastFrame = time
+      draw(elapsed)
       frame = window.requestAnimationFrame(animate)
     }
 
     const start = () => {
-      if (frame || !visible || motionQuery.matches) return
+      if (frame || !visible || motionQuery.matches || lowPerformance) return
       lastFrame = 0
       frame = window.requestAnimationFrame(animate)
     }
@@ -106,6 +107,7 @@ function StarfieldCanvas() {
       document.removeEventListener('visibilitychange', onVisibilityChange)
       motionQuery.removeEventListener?.('change', onMotionChange)
       coarseQuery.removeEventListener?.('change', resize)
+      if (lowPerformance) delete document.documentElement.dataset.performance
     }
   }, [])
 

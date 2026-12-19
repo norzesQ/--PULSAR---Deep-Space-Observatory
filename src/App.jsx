@@ -11,6 +11,9 @@ import Footer from './components/Footer.jsx'
 
 export default function App() {
   useEffect(() => {
+    const syncVisibility = () => document.documentElement.classList.toggle('is-document-hidden', document.hidden)
+    syncVisibility()
+    document.addEventListener('visibilitychange', syncVisibility)
     const onAnchorClick = (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       const link = event.target.closest('a[href^="#"]')
@@ -22,7 +25,11 @@ export default function App() {
       target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
     }
     document.addEventListener('click', onAnchorClick)
-    return () => document.removeEventListener('click', onAnchorClick)
+    return () => {
+      document.removeEventListener('click', onAnchorClick)
+      document.removeEventListener('visibilitychange', syncVisibility)
+      document.documentElement.classList.remove('is-document-hidden')
+    }
   }, [])
 
   return (
