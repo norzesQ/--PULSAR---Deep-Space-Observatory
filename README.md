@@ -4,7 +4,7 @@
 
 🔗 **Живое демо:** https://norzesq.github.io/Pulsar/
 
-![Главный экран PULSAR](docs/hero.png)
+![Главный экран PULSAR](docs/hero.jpg)
 
 ---
 
@@ -23,7 +23,7 @@
 
 | Симулятор и телеметрия | ИИ-астрофизик |
 | :---: | :---: |
-| ![Симулятор пульсара](docs/simulator.png) | ![ИИ-чат](docs/ai-chat.png) |
+| ![Симулятор пульсара](docs/simulator.jpg) | ![ИИ-чат](docs/ai-chat.jpg) |
 
 ---
 
