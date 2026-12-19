@@ -14,6 +14,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
+.starfield-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 ::selection { color: #05050d; background: #38e8ff; }
 
 section[id] { position: relative; scroll-margin-top: 1.5rem; }
@@ -44,6 +45,21 @@ button:disabled { cursor: not-allowed; }
   background: radial-gradient(circle, rgba(56, 232, 255, 0.2) 0%, rgba(137, 87, 255, 0.16) 27%, rgba(137, 87, 255, 0.04) 53%, transparent 72%);
   filter: blur(8px);
 }
+.pulsar-corona {
+  border: 1px solid rgba(146, 242, 255, .16);
+  box-shadow: 0 0 24px rgba(56, 232, 255, .12), inset 0 0 30px rgba(137, 87, 255, .1);
+  animation: corona-breathe 9s ease-in-out infinite;
+}
+.pulsar-orbital-halo {
+  background: radial-gradient(ellipse, rgba(56,232,255,.075), rgba(137,87,255,.035) 42%, transparent 70%);
+  filter: blur(18px);
+}
+.pulsar-light-ring {
+  border: 1px solid rgba(56,232,255,.16);
+  box-shadow: 0 0 16px rgba(56,232,255,.07), inset 0 0 12px rgba(137,87,255,.035);
+}
+.pulsar-light-ring--one { animation: ring-breathe 11s ease-in-out infinite; }
+.pulsar-light-ring--two { border-color: rgba(165,132,255,.2); animation: ring-breathe 14s ease-in-out -5s infinite; }
 .pulsar-beam {
   transform-origin: center;
   background: linear-gradient(180deg, transparent 4%, rgba(56, 232, 255, 0.015) 25%, rgba(56, 232, 255, 0.32) 49%, rgba(137, 87, 255, 0.22) 53%, rgba(137, 87, 255, 0.015) 76%, transparent 96%);
@@ -60,12 +76,32 @@ button:disabled { cursor: not-allowed; }
 }
 .pulsar-orbit { box-shadow: 0 0 28px rgba(56, 232, 255, 0.035); }
 .pulsar-orbit--inner { border-style: dashed; animation: orbit-turn 50s linear infinite; }
+.pulsar-orbit--ellipse { transform: rotate(-24deg) scaleY(.42); animation: ellipse-drift 32s ease-in-out infinite alternate; }
+.pulsar-orbit--ellipse-two { transform: rotate(28deg) scaleY(.53); animation-duration: 39s; animation-direction: alternate-reverse; }
+.glass-spotlight { --spotlight-x: 50%; --spotlight-y: 0%; isolation: isolate; }
+.glass-spotlight::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(300px circle at var(--spotlight-x) var(--spotlight-y), rgba(111,239,255,.13), rgba(137,87,255,.045) 38%, transparent 72%);
+  content: "";
+  opacity: .8;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+@media (hover: none), (pointer: coarse) {
+  .glass-spotlight::after { background: radial-gradient(ellipse at 50% 0%, rgba(111,239,255,.1), rgba(137,87,255,.035) 48%, transparent 76%); opacity: .7; }
+}
 
 @keyframes beam-rotation {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 @keyframes orbit-turn { to { transform: rotate(360deg); } }
+@keyframes corona-breathe { 50% { opacity: .58; box-shadow: 0 0 36px rgba(56,232,255,.2), inset 0 0 38px rgba(137,87,255,.14); } }
+@keyframes ring-breathe { 50% { opacity: .48; } }
+@keyframes ellipse-drift { from { margin-top: -1%; } to { margin-top: 1%; } }
 
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
@@ -79,4 +115,9 @@ button:disabled { cursor: not-allowed; }
 
 @media (max-width: 380px) {
   section[id] { scroll-margin-top: .75rem; }
+}
+
+@media (max-width: 640px) {
+  .pulsar-corona { inset: 11%; }
+  .pulsar-orbit--ellipse { opacity: .75; }
 }

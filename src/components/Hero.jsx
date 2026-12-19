@@ -4,10 +4,16 @@ function PulsarArtwork() {
   return (
     <div className="pulsar-scene relative aspect-square w-full max-w-[34rem]" aria-hidden="true">
       <div className="pulsar-halo absolute inset-[13%] rounded-full" />
+      <div className="pulsar-corona absolute inset-[9%] rounded-full" />
+      <div className="pulsar-light-ring pulsar-light-ring--one absolute inset-[15%] rounded-full" />
+      <div className="pulsar-light-ring pulsar-light-ring--two absolute inset-[24%] rounded-full" />
+      <div className="pulsar-orbital-halo absolute inset-[5%] rounded-full" />
       <div className="pulsar-beam pulsar-beam--one absolute left-1/2 top-1/2 h-[118%] w-[13%] -translate-x-1/2 -translate-y-1/2" />
       <div className="pulsar-beam pulsar-beam--two absolute left-1/2 top-1/2 h-[118%] w-[13%] -translate-x-1/2 -translate-y-1/2" />
       <div className="pulsar-orbit absolute inset-[19%] rounded-full border border-[#38E8FF]/10" />
       <div className="pulsar-orbit pulsar-orbit--inner absolute inset-[31%] rounded-full border border-[#8957FF]/20" />
+      <div className="pulsar-orbit pulsar-orbit--ellipse absolute inset-[16%] rounded-[50%] border border-[#38E8FF]/20" />
+      <div className="pulsar-orbit pulsar-orbit--ellipse pulsar-orbit--ellipse-two absolute inset-[23%] rounded-[50%] border border-[#8957FF]/25" />
       <div className="pulsar-core absolute left-1/2 top-1/2 size-[23%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
       <div className="absolute left-[27%] top-[29%] size-1 rounded-full bg-[#38E8FF] shadow-[0_0_12px_#38E8FF]" />
       <div className="absolute bottom-[25%] right-[24%] size-1.5 rounded-full bg-white shadow-[0_0_12px_#8957FF]" />

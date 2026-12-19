@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { chatAnswerProvider } from '../chat/answerProvider.js'
+import { useGlassSpotlight } from './useGlassSpotlight.js'
 
 const suggestions = ['Что такое пульсар?', 'Почему пульсары мигают?', 'Что такое магнитар?', 'Как открыли пульсары?']
 const welcome = { id: 'welcome', role: 'assistant', text: 'Привет! Я отвечаю на вопросы об астрофизике. Выберите тему или задайте вопрос.' }
@@ -12,6 +13,7 @@ export default function AiChat({ answerProvider = chatAnswerProvider }) {
   const [longWait, setLongWait] = useState(false)
   const [error, setError] = useState('')
   const reduceMotion = useReducedMotion()
+  const spotlightRef = useGlassSpotlight()
 
   useEffect(() => {
     if (!pending) {
@@ -55,7 +57,7 @@ export default function AiChat({ answerProvider = chatAnswerProvider }) {
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/55">Краткие научно точные ответы об астрофизике. Если сервер ИИ недоступен, чат автоматически переключается на локальные ответы.</p>
         </motion.div>
 
-        <div className="relative overflow-hidden rounded-3xl border border-cyan-100/15 bg-white/[.045] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_0_55px_rgba(56,232,255,.09),0_0_100px_rgba(137,87,255,.08)] backdrop-blur-xl sm:p-7">
+        <div ref={spotlightRef} className="glass-spotlight relative overflow-hidden rounded-3xl border border-cyan-100/15 bg-white/[.045] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_0_55px_rgba(56,232,255,.09),0_0_100px_rgba(137,87,255,.08)] backdrop-blur-xl sm:p-7">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-cyan-300/[.08] blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-20 size-72 rounded-full bg-violet-500/[.10] blur-3xl" />
           <div className="relative mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-4">

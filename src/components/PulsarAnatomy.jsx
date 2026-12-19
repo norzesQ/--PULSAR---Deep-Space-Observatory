@@ -1,4 +1,5 @@
-﻿import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useGlassSpotlight } from './useGlassSpotlight.js'
 
 function StarVisual() {
   return <div aria-hidden="true" className="relative mx-auto mt-5 size-28 rounded-full bg-[radial-gradient(circle_at_35%_30%,white_0%,#aafaff_9%,#38e8ff_25%,#8957ff_60%,transparent_72%)] shadow-[0_0_45px_rgba(56,232,255,.35),0_0_85px_rgba(137,87,255,.2)]"><span className="absolute -inset-4 rounded-full border border-cyan-200/20" /></div>
@@ -22,7 +23,8 @@ const cards = [
 
 function AnatomyCard({ card, index, reduceMotion }) {
   const Visual = card.visual
-  return <motion.article initial={reduceMotion ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : .55, delay: reduceMotion ? 0 : index * .07 }} className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[.045] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,.04)] backdrop-blur-xl transition duration-300 hover:border-cyan-200/30 hover:bg-cyan-100/[.065] hover:shadow-[0_0_40px_rgba(56,232,255,.08)] sm:p-7 ${card.size}`}>
+  const spotlightRef = useGlassSpotlight()
+  return <motion.article ref={spotlightRef} initial={reduceMotion ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : .55, delay: reduceMotion ? 0 : index * .07 }} className={`glass-spotlight group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[.045] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,.04)] backdrop-blur-xl transition duration-300 hover:border-cyan-200/30 hover:bg-cyan-100/[.065] hover:shadow-[0_0_40px_rgba(56,232,255,.08)] sm:p-7 ${card.size}`}>
     <div className="pointer-events-none absolute -right-12 -top-16 size-40 rounded-full bg-violet-500/10 blur-3xl transition group-hover:bg-cyan-400/10" />
     <div className="relative flex h-full flex-col"><div className="mb-6 flex items-center justify-between"><span className="text-[.62rem] tracking-[.25em] text-cyan-200/70">{card.number} / PULSAR</span><span className="size-1.5 rounded-full bg-cyan-200/70 shadow-[0_0_12px_#38e8ff]" /></div><h3 className="text-xl font-medium tracking-tight sm:text-2xl">{card.title}</h3><p className="mt-3 max-w-prose text-sm leading-6 text-white/55">{card.text}</p>{Visual && <Visual />}</div>
   </motion.article>
