@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import PulseChart from './PulseChart.jsx'
 import PulsarVisualization from './PulsarVisualization.jsx'
+import HolographicTelemetry from './HolographicTelemetry.jsx'
 import { usePulsarAudio } from './usePulsarAudio.js'
 import { usePulsarPhase } from './usePulsarPhase.js'
 
@@ -47,6 +48,7 @@ export default function PulsarSimulator() {
               <div className="absolute left-5 top-5 flex items-center gap-2 font-mono text-[.58rem] tracking-[.16em] text-white/40"><span className="size-1.5 rounded-full bg-cyan-200 shadow-[0_0_10px_#38e8ff]" />ПОЛЕ НАБЛЮДЕНИЯ</div>
               <PulsarVisualization phase={phase} reducedMotion={reduceMotion} />
             </div>
+            <HolographicTelemetry period={period} phase={phase} reducedMotion={reduceMotion} />
             <PulseChart phase={phase} reducedMotion={reduceMotion} />
           </div>
 

@@ -41,6 +41,22 @@ button:disabled { cursor: not-allowed; }
 .pulsar-range::-webkit-slider-thumb { width: 1.15rem; height: 1.15rem; appearance: none; border: 2px solid #d8fcff; border-radius: 50%; background: #38e8ff; box-shadow: 0 0 16px rgba(56,232,255,.65); }
 .pulsar-range::-moz-range-thumb { width: 0.9rem; height: 0.9rem; border: 2px solid #d8fcff; border-radius: 50%; background: #38e8ff; box-shadow: 0 0 16px rgba(56,232,255,.65); }
 
+.holographic-telemetry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.holographic-gauge {
+  position: relative; display: flex; min-width: 0; min-height: 7rem; align-items: center; gap: .35rem;
+  overflow: hidden; border: 1px solid rgba(175, 207, 255, .13); border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(20, 32, 57, .58), rgba(15, 13, 35, .58));
+  box-shadow: inset 0 1px rgba(255,255,255,.045), 0 0 15px rgba(98,239,255,.08);
+  backdrop-filter: blur(12px); animation: telemetry-breathe 3.8s ease-in-out infinite;
+}
+.holographic-gauge:nth-child(2) { animation-delay: -1.9s; }
+.holographic-gauge__dial { width: 46%; max-width: 7rem; flex: 0 0 46%; overflow: visible; }
+.holographic-gauge__reading { display: flex; min-width: 0; flex-direction: column; padding-right: .4rem; }
+.holographic-gauge__label { color: rgba(209,220,255,.48); font: 600 .55rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
+.holographic-gauge__value { overflow: hidden; color: #f3fbff; font: 700 clamp(1.05rem, 3vw, 1.5rem)/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; }
+.holographic-gauge__unit { color: var(--gauge-color); font: 500 .65rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .8; }
+@keyframes telemetry-breathe { 50% { filter: brightness(1.12); } }
+
 .pulsar-halo {
   background: radial-gradient(circle, rgba(56, 232, 255, 0.2) 0%, rgba(137, 87, 255, 0.16) 27%, rgba(137, 87, 255, 0.04) 53%, transparent 72%);
   filter: blur(8px);
@@ -143,4 +159,5 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 640px) {
   .pulsar-corona { inset: 11%; }
   .pulsar-orbit--ellipse { opacity: .75; }
+  .holographic-gauge { min-height: 6.25rem; }
 }
