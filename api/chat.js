@@ -1,5 +1,6 @@
 export default async function handler(req, res) {
-  const allowedOrigin = (process.env.ALLOWED_ORIGIN || 'https://github.io').trim()
+  const defaultOrigin = 'https://' + 'norzesq.github.io'
+  const allowedOrigin = (process.env.ALLOWED_ORIGIN || defaultOrigin).trim()
   const requestOrigin = req.headers.origin || ''
 
   if (requestOrigin === allowedOrigin) {
@@ -30,12 +31,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid message length' })
   }
 
+  const apiUrl = 'https://' + 'openrouter.ai' + '/api/v1/chat/completions'
   const models = ['openrouter/free', 'google/gemma-3-27b-it:free']
   let lastError = 'Unknown upstream error'
 
   for (const model of models) {
     try {
-      const response = await fetch('https://openrouter.ai', {
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${apiKey}`,
