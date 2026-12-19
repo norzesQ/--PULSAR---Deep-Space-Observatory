@@ -49,7 +49,6 @@ export default function PulsarSimulator() {
               <PulsarVisualization periodMs={displayPeriod} paused={paused} reducedMotion={reduceMotion} />
             </div>
             <HolographicTelemetry period={period} phase={phase} reducedMotion={reduceMotion} />
-            <PulseChart phase={phase} reducedMotion={reduceMotion} />
           </div>
 
           <div className="flex flex-col rounded-2xl border border-white/[.07] bg-[#080914]/55 p-5 sm:p-7">
@@ -78,6 +77,9 @@ export default function PulsarSimulator() {
               <p>Звук — озвучивание данных. Синусоидальный тон отмечает прохождение условного луча мимо наблюдателя.</p>
               <p>Схема условна и не передаёт масштаб звезды или лучей. Громкость импульсов ограничена для комфортного прослушивания.</p>
             </div>
+          </div>
+          <div className="lg:col-span-2">
+            <PulseChart phase={phase} reducedMotion={reduceMotion} />
           </div>
         </div>
       </div>
