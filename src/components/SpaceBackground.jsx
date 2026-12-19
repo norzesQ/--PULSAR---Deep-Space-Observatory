@@ -65,7 +65,7 @@ function StarfieldCanvas() {
     const animate = (time) => {
       frame = 0
       if (!visible || motionQuery.matches) return
-      if (time - lastFrame >= 1000 / 60) {
+      if (time - lastFrame >= 1000 / 24) {
         elapsed += time - lastFrame
         lastFrame = time
         draw(elapsed)
@@ -117,7 +117,7 @@ export default function SpaceBackground() {
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_47%,rgba(75,41,151,0.15),transparent_35%),radial-gradient(ellipse_at_15%_20%,rgba(19,116,143,0.08),transparent_36%)]" />
       <StarfieldCanvas />
-      <div className="absolute -right-36 top-1/4 size-[34rem] rounded-full bg-[#8957FF]/[0.07] blur-[120px] sm:size-[46rem]" />
+      <div className="absolute -right-36 top-1/4 size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(137,87,255,0.07)_0%,rgba(137,87,255,0.035)_38%,transparent_72%)] sm:size-[46rem]" />
     </div>
   )
 }
