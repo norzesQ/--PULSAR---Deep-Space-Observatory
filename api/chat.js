@@ -1,88 +1,69 @@
-const MAX_MESSAGE_LENGTH = 2_000
-const MODEL_TIMEOUT_MS = 20_000
+export default async function handler(req, res) {
+  const allowedOrigin = (process.env.ALLOWED_ORIGIN || 'https://github.io').trim()
+  const requestOrigin = req.headers.origin || ''
 
-function sendJson(response, status, payload) {
-  response.status(status).setHeader('Content-Type', 'application/json; charset=utf-8')
-  response.setHeader('Cache-Control', 'no-store')
-  response.end(JSON.stringify(payload))
-}
+  if (requestOrigin === allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin)
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 
-export default async function handler(request, response) {
-  const allowedOrigin = process.env.ALLOWED_ORIGIN
-  const requestOrigin = request.headers.origin
-
-  if (allowedOrigin && requestOrigin === allowedOrigin) {
-    response.setHeader('Access-Control-Allow-Origin', allowedOrigin)
-    response.setHeader('Vary', 'Origin')
-    response.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
-    response.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-    response.setHeader('Access-Control-Max-Age', '86400')
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end()
   }
 
-  if (request.method === 'OPTIONS') {
-    if (!allowedOrigin || requestOrigin !== allowedOrigin) {
-      return sendJson(response, 403, { error: 'Origin is not allowed.' })
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' })
+  }
+
+  if (requestOrigin && requestOrigin !== allowedOrigin) {
+    return res.status(403).json({ error: 'Origin not allowed' })
+  }
+
+  const apiKey = (process.env.OPENROUTER_API_KEY || '').trim()
+  if (!apiKey) {
+    return res.status(500).json({ error: 'OPENROUTER_API_KEY is missing' })
+  }
+
+  const message = typeof req.body?.message === 'string' ? req.body.message.trim() : ''
+  if (!message || message.length > 1000) {
+    return res.status(400).json({ error: 'Invalid message length' })
+  }
+
+  const models = ['openrouter/free', 'google/gemma-3-27b-it:free']
+  let lastError = 'Unknown upstream error'
+
+  for (const model of models) {
+    try {
+      const response = await fetch('https://openrouter.ai', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': allowedOrigin,
+          'X-Title': 'PULSAR Deep Space Observatory'
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            {
+              role: 'system',
+              content: 'Ты увлечённый астрофизик в цифровой обсерватории PULSAR. Отвечай кратко (3–5 предложений), научно точно, увлекательно и на русском языке.'
+            },
+            { role: 'user', content: message }
+          ]
+        })
+      })
+
+      const data = await response.json()
+      if (response.ok && data?.choices?.[0]?.message?.content) {
+        return res.status(200).json({ answer: data.choices[0].message.content.trim() })
+      }
+      lastError = data?.error?.message || `HTTP ${response.status}`
+    } catch (err) {
+      lastError = err.message || 'Network failure'
     }
-    response.statusCode = 204
-    return response.end()
   }
 
-  if (requestOrigin && (!allowedOrigin || requestOrigin !== allowedOrigin)) {
-    return sendJson(response, 403, { error: 'Origin is not allowed.' })
-  }
-
-  if (request.method !== 'POST') {
-    response.setHeader('Allow', 'POST, OPTIONS')
-    return sendJson(response, 405, { error: 'Method not allowed.' })
-  }
-
-  const message = request.body?.message
-  if (typeof message !== 'string' || !message.trim()) {
-    return sendJson(response, 400, { error: 'Message must be a non-empty string.' })
-  }
-  if (message.trim().length > MAX_MESSAGE_LENGTH) {
-    return sendJson(response, 413, { error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` })
-  }
-
-  const apiKey = process.env.OPENROUTER_API_KEY
-  if (!apiKey) return sendJson(response, 500, { error: 'Chat service is not configured.' })
-
-  try {
-    const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'X-Title': 'PULSAR Deep Space Observatory',
-        ...(allowedOrigin ? { 'HTTP-Referer': allowedOrigin } : {}),
-      },
-      body: JSON.stringify({
-        model: 'meta-llama/llama-3.3-70b-instruct:free',
-        messages: [
-          {
-            role: 'system',
-            content: 'Ты увлечённый астрофизик. Давай краткие, научно точные ответы на русском языке. Если вопрос выходит за пределы надёжных знаний, честно обозначь неопределённость.',
-          },
-          { role: 'user', content: message.trim() },
-        ],
-      }),
-      signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
-    })
-
-    if (!upstream.ok) {
-      return sendJson(response, 502, { error: 'The model service could not complete the request.' })
-    }
-
-    const data = await upstream.json()
-    const answer = data.choices?.[0]?.message?.content
-    if (typeof answer !== 'string' || !answer.trim()) {
-      return sendJson(response, 502, { error: 'The model service returned an empty answer.' })
-    }
-    return sendJson(response, 200, { answer: answer.trim() })
-  } catch (error) {
-    const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError'
-    return sendJson(response, timedOut ? 504 : 502, {
-      error: timedOut ? 'The model service timed out.' : 'The model service is unavailable.',
-    })
-  }
+  return res.status(502).json({ error: lastError })
 }
