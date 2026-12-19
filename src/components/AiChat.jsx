@@ -1,11 +1,11 @@
 ﻿import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { demoAnswerProvider } from '../chat/answerProvider.js'
+import { chatAnswerProvider } from '../chat/answerProvider.js'
 
 const suggestions = ['Что такое пульсар?', 'Почему пульсары мигают?', 'Что такое магнитар?', 'Как открыли пульсары?']
-const welcome = { id: 'welcome', role: 'assistant', text: 'Привет! Я отвечаю на вопросы о пульсарах и нейтронных звёздах в демонстрационном режиме. Выберите тему или задайте вопрос.' }
+const welcome = { id: 'welcome', role: 'assistant', text: 'Привет! Я отвечаю на вопросы об астрофизике. Выберите тему или задайте вопрос.' }
 
-export default function AiChat({ answerProvider = demoAnswerProvider }) {
+export default function AiChat({ answerProvider = chatAnswerProvider }) {
   const [messages, setMessages] = useState([welcome])
   const [draft, setDraft] = useState('')
   const [pending, setPending] = useState(false)
@@ -41,14 +41,14 @@ export default function AiChat({ answerProvider = demoAnswerProvider }) {
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: reduceMotion ? 0 : .6 }} className="mb-8">
           <p className="mb-4 flex items-center gap-3 text-[.65rem] font-medium uppercase tracking-[.28em] text-cyan-100/75 sm:text-xs"><span className="h-px w-8 bg-cyan-200/60" />Лаборатория вопросов</p>
           <h2 id="ai-chat-title" className="text-4xl font-medium tracking-[-.05em] sm:text-6xl">Спроси астрофизика <span className="text-white/50">ИИ</span></h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/55">Научно-популярные ответы о пульсарах. Сейчас чат работает локально, без обращения к внешнему ИИ.</p>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/55">Краткие научно точные ответы об астрофизике. Если сервер ИИ недоступен, чат автоматически переключается на локальные ответы.</p>
         </motion.div>
 
         <div className="relative overflow-hidden rounded-3xl border border-cyan-100/15 bg-white/[.045] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_0_55px_rgba(56,232,255,.09),0_0_100px_rgba(137,87,255,.08)] backdrop-blur-xl sm:p-7">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-cyan-300/[.08] blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-20 size-72 rounded-full bg-violet-500/[.10] blur-3xl" />
           <div className="relative mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <div className="flex items-center gap-2 text-xs text-white/55"><span aria-hidden="true" className="size-2 rounded-full bg-cyan-300 shadow-[0_0_12px_#38E8FF]" />Демо-режим</div>
+            <div className="flex items-center gap-2 text-xs text-white/55"><span aria-hidden="true" className="size-2 rounded-full bg-cyan-300 shadow-[0_0_12px_#38E8FF]" />ИИ-чат</div>
             <button type="button" onClick={clearChat} className="rounded-lg px-3 py-2 text-xs text-white/55 transition hover:bg-white/[.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300" aria-label="Очистить переписку">Очистить переписку</button>
           </div>
 
