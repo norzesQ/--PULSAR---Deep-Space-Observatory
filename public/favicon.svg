@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="sphere" cx="0" cy="0" r="1" gradientTransform="matrix(25 26 -26 25 22 17)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6FFFF"/>
+      <stop offset=".38" stop-color="#56F3FF"/>
+      <stop offset="1" stop-color="#0878B8"/>
+    </radialGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g stroke="#70F7FF" stroke-linecap="round" filter="url(#glow)">
+    <path d="M8 32h10M46 32h10M32 8v10M32 46v10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7" stroke-width="2.5"/>
+    <path d="M4 32h8M52 32h8" stroke-width="1" opacity=".55"/>
+  </g>
+  <circle cx="32" cy="32" r="15" fill="#20DFF5" opacity=".28" filter="url(#glow)"/>
+  <circle cx="32" cy="32" r="12" fill="url(#sphere)" stroke="#B6FFFF" stroke-width="1.5"/>
+  <path d="M25 25c2-3 5-4 8-4" stroke="white" stroke-linecap="round" stroke-width="2" opacity=".9"/>
+</svg>

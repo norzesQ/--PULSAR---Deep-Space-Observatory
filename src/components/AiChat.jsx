@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { chatAnswerProvider } from '../chat/answerProvider.js'
 
@@ -9,8 +9,19 @@ export default function AiChat({ answerProvider = chatAnswerProvider }) {
   const [messages, setMessages] = useState([welcome])
   const [draft, setDraft] = useState('')
   const [pending, setPending] = useState(false)
+  const [longWait, setLongWait] = useState(false)
   const [error, setError] = useState('')
   const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (!pending) {
+      setLongWait(false)
+      return undefined
+    }
+
+    const timer = window.setTimeout(() => setLongWait(true), 4_000)
+    return () => window.clearTimeout(timer)
+  }, [pending])
 
   async function sendQuestion(value = draft) {
     const question = value.trim()
@@ -61,10 +72,10 @@ export default function AiChat({ answerProvider = chatAnswerProvider }) {
             </div>)}
           </div>
 
-          <div className="sr-only" role="status" aria-live="polite">{pending ? 'Астрофизик ИИ готовит ответ' : ''}</div>
+          <div className="sr-only" role="status" aria-live="polite">{pending ? (longWait ? 'Астрофизик анализирует данные' : 'Астрофизик ИИ готовит ответ') : ''}</div>
           {pending && <div className="mb-4 flex items-center gap-3 text-xs text-cyan-100/70" aria-hidden="true">
             <span className="flex gap-1">{[0, 1, 2].map((dot) => <motion.span key={dot} className="size-1.5 rounded-full bg-cyan-200" animate={reduceMotion ? undefined : { opacity: [.35, 1, .35], y: [0, -3, 0] }} transition={{ duration: .8, repeat: Infinity, delay: dot * .14 }} />)}</span>
-            Готовлю ответ
+            {longWait ? 'Астрофизик анализирует данные…' : 'Готовлю ответ'}
           </div>}
           {error && <p role="alert" className="mb-3 text-sm text-rose-200">{error}</p>}
 
