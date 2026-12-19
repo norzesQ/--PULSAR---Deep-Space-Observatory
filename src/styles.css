@@ -121,8 +121,36 @@ button:disabled { cursor: not-allowed; }
   pointer-events: none;
   transition: opacity .25s ease;
 }
+/* Prismatic edge for the PULSAR Bento cards, layered beneath their content. */
+#explore .glass-spotlight::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from 210deg at var(--spotlight-x) var(--spotlight-y), rgba(56,232,255,.52), rgba(142,112,255,.34) 22%, rgba(255,255,255,.08) 42%, rgba(137,87,255,.43) 66%, rgba(56,232,255,.48));
+  content: "";
+  opacity: .38;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  #explore .glass-spotlight:hover::before,
+  #explore .glass-spotlight:focus-visible::before,
+  #explore .glass-spotlight:focus-within::before { opacity: .9; }
+  #explore .glass-spotlight:hover::after,
+  #explore .glass-spotlight:focus-visible::after,
+  #explore .glass-spotlight:focus-within::after {
+    background: radial-gradient(340px circle at var(--spotlight-x) var(--spotlight-y), rgba(91,242,255,.2), rgba(137,87,255,.1) 40%, transparent 74%);
+    opacity: 1;
+  }
+}
 @media (hover: none), (pointer: coarse) {
   .glass-spotlight::after { background: radial-gradient(ellipse at 50% 0%, rgba(111,239,255,.1), rgba(137,87,255,.035) 48%, transparent 76%); opacity: .7; }
+  #explore .glass-spotlight::before { opacity: .55; }
 }
 
 @keyframes beam-rotation {
