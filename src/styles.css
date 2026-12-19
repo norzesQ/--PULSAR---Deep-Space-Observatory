@@ -64,6 +64,7 @@ button:disabled { cursor: not-allowed; }
   transform-origin: center;
   background: linear-gradient(180deg, transparent 4%, rgba(56, 232, 255, 0.015) 25%, rgba(56, 232, 255, 0.32) 49%, rgba(137, 87, 255, 0.22) 53%, rgba(137, 87, 255, 0.015) 76%, transparent 96%);
   filter: blur(11px);
+  will-change: transform;
   animation: beam-rotation 18s linear infinite;
 }
 .pulsar-beam--two {
@@ -82,16 +83,17 @@ button:disabled { cursor: not-allowed; }
   height: 144%;
   border-radius: 50%;
   background: linear-gradient(90deg, transparent, rgba(56,232,255,.07) 28%, rgba(120,210,255,.2) 48%, rgba(163,116,255,.22) 63%, rgba(137,87,255,.07) 82%, transparent);
-  box-shadow: 0 0 28px rgba(56,232,255,.12);
   content: "";
   filter: blur(7px);
   transform: rotate(18deg);
+  will-change: transform;
   animation: spectral-scan 9s ease-in-out infinite;
 }
 .pulsar-orbit { box-shadow: 0 0 28px rgba(56, 232, 255, 0.035); }
 .pulsar-orbit--inner { border-style: dashed; animation: orbit-turn 50s linear infinite; }
 .pulsar-orbit--ellipse { transform: rotate(-24deg) scaleY(.42); animation: ellipse-drift 32s ease-in-out infinite alternate; }
 .pulsar-orbit--ellipse-two { transform: rotate(28deg) scaleY(.53); animation-duration: 39s; animation-direction: alternate-reverse; }
+.is-offscreen .pulsar-scene *, .is-offscreen .pulsar-scene *::before { animation-play-state: paused; }
 .glass-spotlight { --spotlight-x: 50%; --spotlight-y: 0%; isolation: isolate; }
 .glass-spotlight::after {
   position: absolute;
@@ -113,14 +115,14 @@ button:disabled { cursor: not-allowed; }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 @keyframes orbit-turn { to { transform: rotate(360deg); } }
-@keyframes corona-breathe { 50% { opacity: .58; box-shadow: 0 0 36px rgba(56,232,255,.2), inset 0 0 38px rgba(137,87,255,.14); } }
+@keyframes corona-breathe { 50% { opacity: .58; } }
 @keyframes ring-breathe { 50% { opacity: .48; } }
-@keyframes ellipse-drift { from { margin-top: -1%; } to { margin-top: 1%; } }
+@keyframes ellipse-drift { from { translate: 0 -1%; } to { translate: 0 1%; } }
 @keyframes spectral-scan {
-  0%, 12% { left: -38%; opacity: 0; }
+  0%, 12% { transform: translateX(0) rotate(18deg); opacity: 0; }
   20% { opacity: .8; }
   55% { opacity: .55; }
-  72%, 100% { left: 112%; opacity: 0; }
+  72%, 100% { transform: translateX(535%) rotate(18deg); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

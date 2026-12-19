@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const LAYER_COUNTS = [34, 22, 14]
+const LAYER_COUNTS = [22, 14, 9]
 
 function makeStars(width, height, densityScale) {
   return LAYER_COUNTS.map((count, layer) => Array.from({ length: Math.max(5, Math.round(count * densityScale)) }, () => ({
@@ -53,17 +53,19 @@ function StarfieldCanvas() {
           const driftX = motionQuery.matches ? 0 : Math.sin(time * 0.00008 + star.phase) * depth * 2.2
           const driftY = motionQuery.matches ? 0 : Math.cos(time * 0.00007 + star.phase) * depth * 1.5
           context.beginPath()
-          context.fillStyle = `rgba(218, 241, 255, ${star.alpha * shimmer})`
+          context.fillStyle = 'rgb(218, 241, 255)'
+          context.globalAlpha = star.alpha * shimmer
           context.arc((star.x + driftX + width) % width, (star.y + driftY + height) % height, star.radius, 0, Math.PI * 2)
           context.fill()
         }
       })
+      context.globalAlpha = 1
     }
 
     const animate = (time) => {
       frame = 0
       if (!visible || motionQuery.matches) return
-      if (time - lastFrame >= 1000 / 30) {
+      if (time - lastFrame >= 1000 / 60) {
         elapsed += time - lastFrame
         lastFrame = time
         draw(elapsed)

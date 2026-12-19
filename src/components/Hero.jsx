@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 
 function PulsarArtwork() {
   return (
@@ -25,6 +26,7 @@ function PulsarArtwork() {
 }
 
 export default function Hero() {
+  const sectionRef = useRef(null)
   const reduceMotion = useReducedMotion()
   const initial = reduceMotion ? false : { opacity: 0, y: 22 }
   const revealTransition = (duration, delay) => ({
@@ -33,8 +35,18 @@ export default function Hero() {
     ease: 'easeOut',
   })
 
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || !('IntersectionObserver' in window)) return undefined
+    const observer = new IntersectionObserver(([entry]) => {
+      section.classList.toggle('is-offscreen', !entry.isIntersecting)
+    })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative z-10 flex min-h-[calc(100svh-4rem)] items-center px-6 pb-12 pt-28 sm:px-10 lg:min-h-screen lg:px-20 lg:py-28">
+    <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="relative z-10 flex min-h-[calc(100svh-4rem)] items-center px-6 pb-12 pt-28 sm:px-10 lg:min-h-screen lg:px-20 lg:py-28">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-3 lg:grid-cols-[0.92fr_1.08fr] lg:gap-2">
         <div className="relative z-10 max-w-2xl">
           <motion.p
@@ -87,7 +99,7 @@ export default function Hero() {
               initial={reduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={revealTransition(0.7, 0.65)}
-              className="flex items-center gap-2.5 rounded-lg border border-[#38E8FF]/20 bg-[#090D19]/75 px-3 py-2 font-mono text-xs text-white/75 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-md"
+              className="flex items-center gap-2.5 rounded-lg border border-[#38E8FF]/20 bg-[#090D19]/90 px-3 py-2 font-mono text-xs text-white/75 shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
             >
               <span className="relative flex size-2 shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#38E8FF]/50 motion-reduce:animate-none" />
@@ -99,7 +111,7 @@ export default function Hero() {
               initial={reduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={revealTransition(0.7, 0.78)}
-              className="rounded-lg border border-[#8957FF]/25 bg-[#0B0A19]/75 px-3 py-2 font-mono text-xs text-white/65 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-md"
+              className="rounded-lg border border-[#8957FF]/25 bg-[#0B0A19]/90 px-3 py-2 font-mono text-xs text-white/65 shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
             >
               MAGNETIC FIELD: <span className="text-white/85">10¹² G</span>
             </motion.div>

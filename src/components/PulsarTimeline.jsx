@@ -28,7 +28,7 @@ export default function PulsarTimeline() {
         </svg>
         {events.map((event, index) => <motion.li key={event.year} initial={reduced ? false : { opacity: 0, x: -14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: reduced ? 0 : .5, delay: reduced ? 0 : index * .06 }} className="relative">
           <span aria-hidden="true" className="absolute -left-[2.13rem] top-6 z-10 size-3 rounded-full border border-cyan-100 bg-[#05050D] shadow-[0_0_8px_2px_rgba(56,232,255,.75),0_0_22px_rgba(56,232,255,.5)] sm:-left-[3.27rem]" />
-          <div className="rounded-2xl border border-white/[.12] bg-white/[.045] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.045),0_12px_42px_rgba(0,0,0,.14)] backdrop-blur-md transition-colors hover:border-cyan-100/20 hover:bg-white/[.065] sm:p-6">
+          <div className="rounded-2xl border border-white/[.12] bg-[#0b0d19]/90 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.045),0_12px_42px_rgba(0,0,0,.14)] transition-colors hover:border-cyan-100/20 hover:bg-[#111522] sm:p-6">
             <p className="font-mono text-xs tracking-[.12em] text-cyan-100/70">{event.year}</p><h3 className="mt-2 text-xl font-medium tracking-tight sm:text-2xl">{event.title}</h3><p className="mt-3 max-w-3xl text-sm leading-7 text-white/55">{event.text}</p>
             <a href={event.href} target="_blank" rel="noreferrer" className="mt-4 inline-block text-xs text-cyan-100/70 underline decoration-cyan-100/25 underline-offset-4 hover:text-cyan-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">{event.source} ↗</a>
           </div>

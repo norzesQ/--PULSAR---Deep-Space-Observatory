@@ -13,7 +13,7 @@ export default function Navigation() {
   const reduceMotion = useReducedMotion()
   return (
     <motion.header initial={reduceMotion ? false : { opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.65, ease: 'easeOut' }} className="absolute inset-x-0 top-0 z-30 px-4 pt-4 sm:px-10 sm:pt-8">
-      <nav aria-label="Главная навигация" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 shadow-[0_8px_40px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:flex-nowrap sm:rounded-full sm:px-6">
+      <nav aria-label="Главная навигация" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-[#090b16]/90 px-4 py-3 shadow-[0_8px_40px_rgba(0,0,0,0.22)] backdrop-blur-[10px] sm:flex-nowrap sm:rounded-full sm:px-6">
         <a href="#top" className="flex items-center gap-3 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38E8FF]">
           <span aria-hidden="true" className="relative flex size-8 items-center justify-center rounded-full border border-[#38E8FF]/40 bg-[#38E8FF]/10"><span className="size-2 rounded-full bg-[#38E8FF] shadow-[0_0_14px_#38E8FF]" /></span>
           <span className="text-[0.7rem] font-semibold tracking-[0.24em] sm:text-xs">PULSAR</span>

@@ -41,7 +41,7 @@ export default function PulsarSimulator() {
           <p className="mt-5 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">Измените период вращения и наблюдайте, как лучи формируют повторяющийся радиосигнал.</p>
         </motion.div>
 
-        <div className="grid gap-5 rounded-3xl border border-white/10 bg-white/[.045] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.05),0_24px_90px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:p-8">
+        <div className="grid gap-5 rounded-3xl border border-white/10 bg-[#0b0d19]/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.05),0_24px_90px_rgba(0,0,0,.24)] backdrop-blur-[10px] sm:p-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:p-8">
           <div className="flex flex-col gap-5">
             <div className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-2xl border border-cyan-100/[.08] bg-[radial-gradient(ellipse_at_center,rgba(31,35,77,.55),rgba(6,8,19,.7)_70%)] px-4 py-2 sm:min-h-[25rem]">
               <div className="absolute left-5 top-5 flex items-center gap-2 font-mono text-[.58rem] tracking-[.16em] text-white/40"><span className="size-1.5 rounded-full bg-cyan-200 shadow-[0_0_10px_#38e8ff]" />ПОЛЕ НАБЛЮДЕНИЯ</div>
