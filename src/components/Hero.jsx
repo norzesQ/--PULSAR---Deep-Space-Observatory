@@ -15,6 +15,7 @@ function PulsarArtwork() {
       <div className="pulsar-orbit pulsar-orbit--ellipse absolute inset-[16%] rounded-[50%] border border-[#38E8FF]/20" />
       <div className="pulsar-orbit pulsar-orbit--ellipse pulsar-orbit--ellipse-two absolute inset-[23%] rounded-[50%] border border-[#8957FF]/25" />
       <div className="pulsar-core absolute left-1/2 top-1/2 size-[23%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+      <div className="pulsar-spectral-scan pointer-events-none absolute inset-[5%] overflow-hidden rounded-full" />
       <div className="absolute left-[27%] top-[29%] size-1 rounded-full bg-[#38E8FF] shadow-[0_0_12px_#38E8FF]" />
       <div className="absolute bottom-[25%] right-[24%] size-1.5 rounded-full bg-white shadow-[0_0_12px_#8957FF]" />
       <div className="absolute right-[19%] top-[39%] size-1 rounded-full bg-[#38E8FF]/80" />
